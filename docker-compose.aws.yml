@@ -1,0 +1,44 @@
+services:
+  backend:
+    image: ${BACKEND_IMAGE:?Set BACKEND_IMAGE to the pushed ECR image URI and tag}
+    environment:
+      LSM_PORT: "8080"
+      LSM_DATA_DIR: /data
+      LSM_BIND_ADDRESS: 0.0.0.0
+      AWS_REGION: ${AWS_REGION:-ap-southeast-2}
+      S3_BUCKET: ${S3_BUCKET:?Set S3_BUCKET to the project bucket}
+      S3_FORCE_PATH_STYLE: "false"
+    volumes:
+      - lsm_data:/data
+    ports:
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${CLOUDWATCH_REGION:-ap-southeast-2}
+        awslogs-group: /lsm-lab/backend
+        awslogs-stream: ec2-backend
+        awslogs-create-group: "false"
+        mode: non-blocking
+        max-buffer-size: 4m
+
+  frontend:
+    image: ${FRONTEND_IMAGE:?Set FRONTEND_IMAGE to the pushed ECR image URI and tag}
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    logging:
+      driver: awslogs
+      options:
+        awslogs-region: ${CLOUDWATCH_REGION:-ap-southeast-2}
+        awslogs-group: /lsm-lab/frontend
+        awslogs-stream: ec2-frontend
+        awslogs-create-group: "false"
+        mode: non-blocking
+        max-buffer-size: 1m
+
+volumes:
+  lsm_data:

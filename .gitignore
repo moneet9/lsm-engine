@@ -1,0 +1,11 @@
+frontend/node_modules/
+frontend/dist/
+lsm engine/target/
+lsm engine/data/
+lsm engine/test-data/
+lsm engine/.cpp20-tmp/
+lsm engine/*.exe
+lsm engine/*.rar
+lsm engine/compiler-check.log
+*.env
+*.env.example

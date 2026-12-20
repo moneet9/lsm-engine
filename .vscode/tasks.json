@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build LSM server (Java 21)",
+      "type": "shell",
+      "command": "mvn -f \"${workspaceFolder}/lsm engine/pom.xml\" package",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run LSM server",
+      "type": "shell",
+      "command": "java -jar \"${workspaceFolder}/lsm engine/target/lsm-engine.jar\"",
+      "dependsOn": "Build LSM server (Java 21)",
+      "options": {
+        "cwd": "${workspaceFolder}/lsm engine",
+        "env": { "LSM_PORT": "8080", "LSM_DATA_DIR": "${workspaceFolder}/lsm engine/data" }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated", "focus": true }
+    }
+  ]
+}

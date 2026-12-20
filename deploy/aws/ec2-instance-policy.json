@@ -1,0 +1,43 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListApplicationBucketForMissingObjects",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::lsm-mp-data-4"
+    },
+    {
+      "Sid": "ReadBootDeploymentScript",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::lsmscript/deploy/boot-deploy.sh"
+    },
+    {
+      "Sid": "ReadWriteJavaSSTableObjects",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::lsm-mp-data-4/lsm-java/MANIFEST",
+        "arn:aws:s3:::lsm-mp-data-4/lsm-java/sstables/*"
+      ]
+    },
+    {
+      "Sid": "WriteApplicationLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:DescribeLogStreams",
+        "logs:PutLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:ap-southeast-2:355381435898:log-group:/lsm-lab/backend:*",
+        "arn:aws:logs:ap-southeast-2:355381435898:log-group:/lsm-lab/frontend:*"
+      ]
+    }
+  ]
+}
